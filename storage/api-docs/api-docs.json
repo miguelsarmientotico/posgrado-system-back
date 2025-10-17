@@ -1,0 +1,25 @@
+{
+    "openapi": "3.0.0",
+    "info": {
+        "title": "Documentación de API de Laravel",
+        "description": "API para la gestión de usuarios y otros recursos",
+        "contact": {
+            "email": "soporte@example.com"
+        },
+        "license": {
+            "name": "Apache 2.0",
+            "url": "http://www.apache.org/licenses/LICENSE-2.0.html"
+        },
+        "version": "1.0.0"
+    },
+    "servers": [
+        {
+            "url": "http://my-default-host.com",
+            "description": "Servidor de API principal"
+        }
+    ],
+    "paths": {
+        "/api": {}
+    },
+    "tags": []
+}

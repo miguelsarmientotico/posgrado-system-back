@@ -1,0 +1,350 @@
+<?php
+
+namespace App\Http\Data;
+
+use Spatie\LaravelData\Data;
+use Spatie\LaravelData\Attributes\Validation\{
+    Required,
+    StringType,
+    ArrayType,
+    IntegerType,
+    Min,
+    Date,
+    AfterOrEqual,
+    After
+};
+use Carbon\Carbon;
+
+// Sub-DTO Classes
+class Organigrama extends Data
+{
+    public function __construct(
+        #[StringType]
+        public readonly string $nivel1,
+
+        #[ArrayType(StringType::class)]
+        public readonly array $nivel2
+    ) {}
+}
+
+class Foda extends Data
+{
+    public function __construct(
+        #[ArrayType(StringType::class)]
+        public readonly array $fortalezas,
+
+        #[ArrayType(StringType::class)]
+        public readonly array $oportunidades,
+
+        #[ArrayType(StringType::class)]
+        public readonly array $debilidades,
+
+        #[ArrayType(StringType::class)]
+        public readonly array $amenazas
+    ) {}
+}
+
+class Beneficios extends Data
+{
+    public function __construct(
+        #[ArrayType(StringType::class)]
+        public readonly array $personal,
+
+        #[ArrayType(StringType::class)]
+        public readonly array $laboral,
+
+        #[ArrayType(StringType::class)]
+        public readonly array $formacion_docente
+    ) {}
+}
+
+class Programa extends Data
+{
+    public function __construct(
+        #[StringType]
+        public readonly string $codigo,
+
+        #[StringType]
+        public readonly string $nombre,
+
+        #[StringType]
+        public readonly string $facultad,
+
+        #[StringType]
+        public readonly string $local
+    ) {}
+}
+
+class Grado extends Data
+{
+    public function __construct(
+        #[StringType]
+        public readonly string $denominacion_programa,
+
+        #[StringType]
+        public readonly string $denominacion_grado
+    ) {}
+}
+
+class Funcionamiento extends Data
+{
+    public function __construct(
+        #[StringType]
+        public readonly string $anio,
+
+        #[IntegerType]
+        public readonly int $ingresantes,
+
+        #[IntegerType]
+        public readonly int $matriculados,
+
+        #[IntegerType]
+        public readonly int $egresados,
+
+        #[IntegerType]
+        public readonly int $graduados
+    ) {}
+}
+
+class Objetivos extends Data
+{
+    public function __construct(
+        #[ArrayType(StringType::class)]
+        public readonly array $objetivos_generales,
+
+        #[ArrayType(StringType::class)]
+        public readonly array $objetivos_especificos
+    ) {}
+}
+
+class Competencia extends Data
+{
+    public function __construct(
+        #[StringType]
+        public readonly string $codigo,
+
+        #[StringType]
+        public readonly string $descripcion
+    ) {}
+}
+
+class AsignaturaWithCompetencias extends Data
+{
+    public function __construct(
+        #[IntegerType]
+        public readonly int $semestre,
+
+        #[StringType]
+        public readonly string $nombre,
+
+        #[ArrayType(StringType::class)]
+        public readonly array $competencias
+    ) {}
+}
+
+class Estudio extends Data
+{
+    public function __construct(
+        #[StringType]
+        public readonly string $codigo_asignatura,
+
+        #[StringType]
+        public readonly string $nombre_asignatura,
+
+        #[IntegerType]
+        public readonly int $semestre_asignatura,
+
+        #[StringType]
+        public readonly string $nombre_docente,
+
+        #[Date, AfterOrEqual('today')]
+        public readonly Carbon $fecha_inicio,
+
+        #[Date, After('fecha_inicio')]
+        public readonly Carbon $fecha_fin
+    ) {}
+}
+
+class ProgramaGrado extends Data
+{
+    public function __construct(
+        #[StringType]
+        public readonly string $nombre_programa,
+
+        #[StringType]
+        public readonly string $denominacion_grado
+    ) {}
+}
+
+class PlanEstudio extends Data
+{
+    public function __construct(
+        #[StringType]
+        public readonly string $codigo,
+
+        #[StringType]
+        public readonly string $asignatura_nombre,
+
+        #[ArrayType(StringType::class)]
+        public readonly array $prerequisitos,
+
+        #[StringType]
+        public readonly string $asignatura_tipo,
+
+        #[IntegerType, Min(0)]
+        public readonly int $creditos,
+
+        #[IntegerType, Min(0)]
+        public readonly int $total_hrs,
+
+        #[IntegerType, Min(0)]
+        public readonly int $presencial_hrs,
+
+        #[IntegerType, Min(0)]
+        public readonly int $virtual_hrs
+    ) {}
+}
+
+class Estrategia extends Data
+{
+    public function __construct(
+        #[StringType]
+        public readonly string $estrategia,
+
+        #[ArrayType(StringType::class)]
+        public readonly array $instrumentos
+    ) {}
+}
+
+class Sumilla extends Data
+{
+    public function __construct(
+        #[StringType]
+        public readonly string $asignatura,
+
+        #[StringType]
+        public readonly string $sumilla
+    ) {}
+}
+
+class LineaInvestigacionWithDocente extends Data
+{
+    public function __construct(
+        #[StringType]
+        public readonly string $docente_nombre,
+
+        #[StringType]
+        public readonly string $perfil_docente,
+
+        #[StringType]
+        public readonly string $linea_investigacion
+    ) {}
+}
+
+// Main DTO
+class OperatingPlanFirstTemplateData extends Data
+{
+    public function __construct(
+        #[StringType]
+        public readonly string $section_1_text,
+
+        #[StringType]
+        public readonly string $section_1_1_text,
+
+        public readonly Organigrama $section_1_2_diagram,
+
+        #[StringType]
+        public readonly string $section_1_2_text,
+
+        public readonly Foda $section_1_3_foda,
+
+        public readonly Beneficios $section_1_4_beneficios,
+
+        public readonly Programa $section_2_1_programa,
+
+        public readonly Grado $section_2_2_grado,
+
+        #[StringType]
+        public readonly string $section_2_3_text,
+
+        #[StringType]
+        public readonly string $section_2_4_text,
+
+        /** @var Funcionamiento[] */
+        public readonly array $section_2_4_funcionamiento_list,
+
+        #[StringType]
+        public readonly string $section_2_5_text,
+
+        public readonly Objetivos $section_2_6_objetivos,
+
+        /** @var Competencia[] */
+        public readonly array $section_2_7_competencias,
+
+        /** @var AsignaturaWithCompetencias[] */
+        public readonly array $section_2_7_asignaturas_competencias,
+
+        #[StringType]
+        public readonly string $section_2_8_text,
+
+        #[StringType]
+        public readonly string $section_2_9_text,
+
+        #[StringType]
+        public readonly string $section_2_10_text,
+
+        /** @var Estudio[] */
+        public readonly array $section_2_11_actualizacion,
+
+        public readonly ProgramaGrado $section_2_12_denominacion,
+
+        /** @var PlanEstudio[] */
+        public readonly array $section_2_12_plan_estudios,
+
+        #[StringType]
+        public readonly string $section_2_13_text,
+
+        /** @var Estrategia[] */
+        public readonly array $section_2_13_estrategias,
+
+        #[StringType]
+        public readonly string $section_2_14_text,
+
+        #[StringType]
+        public readonly string $section_2_15_text,
+
+        #[StringType]
+        public readonly string $section_2_16_text,
+
+        /** @var Sumilla[] */
+        public readonly array $section_2_16_2_sumillas,
+
+        /** @var string[] */
+        #[ArrayType(StringType::class)]
+        public readonly array $section_3_linea_investigaciones,
+
+        /** @var LineaInvestigacionWithDocente[] */
+        public readonly array $section_3_linea_investigacion_with_docente
+    ) {}
+
+    public static function prepareForValidation(): array
+    {
+        return [
+            'section_1_2_diagram' => Organigrama::class,
+            'section_1_3_foda' => Foda::class,
+            'section_1_4_beneficios' => Beneficios::class,
+            'section_2_1_programa' => Programa::class,
+            'section_2_2_grado' => Grado::class,
+            'section_2_4_funcionamiento_list' => [Funcionamiento::class],
+            'section_2_6_objetivos' => Objetivos::class,
+            'section_2_7_competencias' => [Competencia::class],
+            'section_2_7_asignaturas_competencias' => [AsignaturaWithCompetencias::class],
+            'section_2_11_actualizacion' => [Estudio::class],
+            'section_2_12_denominacion' => ProgramaGrado::class,
+            'section_2_12_plan_estudios' => [PlanEstudio::class],
+            'section_2_13_estrategias' => [Estrategia::class],
+            'section_2_16_2_sumillas' => [Sumilla::class],
+            'section_3_linea_investigacion_with_docente' => [LineaInvestigacionWithDocente::class],
+        ];
+    }
+}

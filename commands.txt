@@ -1,0 +1,75 @@
+php artisan about
+php artisan config:show database
+php artisan env:encrypt
+php artisan env:encrypt --key=3UVsEgGVK36XN82KKeyLFMhvosbZN1aF
+php artisan env:encrypt --env=staging
+php artisan env:decrypt
+php artisan env:decrypt --key=3UVsEgGVK36XN82KKeyLFMhvosbZN1aF
+php artisan env:decrypt --key=qUWuNRdfuImXcKxZ --cipher=AES-128-CBC
+php artisan env:decrypt --env=staging
+php artisan env:decrypt --force
+php artisan config:clear
+php artisan config:cache
+php artisan config:publish
+php artisan config:publish --all
+MAINTENANCE MODE
+php artisan down --[options]=[prosOptions]
+php artisan up
+
+php artisan storage:link
+php artisan test
+php artisan make:command => creacion de comandos
+php artisan make:channel => creacion de canales
+php artisan event:generate
+php artisan make:event
+php artiasn make:exception
+php artisan make:request
+php artisan make:job
+php artisan event:generate
+php artisan make:listener
+php artisan make:mail
+php artisan make:notification
+php artisan make:policy
+php artisan make:rule
+
+php artisan optimize
+php artisan optimize:clear
+php artisan config:cache
+php artisan event:cache
+php artisan view:cache
+
+php artisan make:provider
+
+
+// Route
+apiPrefix: 'api/admin',
+php artisan route:list -[option]
+->withRouting(
+    web: __DIR__.'/../routes/web.php',
+    commands: __DIR__.'/../routes/console.php',
+    health: '/up',
+    then: function () {
+        Route::middleware('api')
+            ->prefix('webhooks')
+            ->name('webhooks.')
+            ->group(base_path('routes/webhooks.php'));
+    },
+)
+->withRouting(
+    commands: __DIR__.'/../routes/console.php',
+    using: function () {
+        Route::middleware('api')
+            ->prefix('api')
+            ->group(base_path('routes/api.php'));
+        Route::middleware('web')
+            ->group(base_path('routes/web.php'));
+    },
+)
+php artisan config:publish cors
+php artisan route:cache
+php artisan route:clear
+
+// Middleware
+php artisan make:middleware EnsureTokenIsValid
+
+

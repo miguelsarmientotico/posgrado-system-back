@@ -1,0 +1,203 @@
+name: '3.3.2 PlanDeFuncionamiento-PrimerFormulario'
+description: ''
+endpoints:
+  -
+    httpMethods:
+      - POST
+    uri: api/operating-plan-second-template
+    metadata:
+      groupName: '3.3.2 PlanDeFuncionamiento-PrimerFormulario'
+      groupDescription: ''
+      subgroup: ''
+      subgroupDescription: ''
+      title: ''
+      description: ''
+      authenticated: true
+      deprecated: false
+      custom: []
+    headers:
+      Authorization: 'Bearer {YOUR_AUTH_KEY}'
+      Content-Type: application/json
+      Accept: application/json
+    urlParameters: []
+    cleanUrlParameters: []
+    queryParameters: []
+    cleanQueryParameters: []
+    bodyParameters:
+      section_1_text:
+        name: section_1_text
+        description: ''
+        required: false
+        example: architecto
+        type: string
+        enumValues: []
+        exampleWasSpecified: false
+        nullable: true
+        custom: []
+      section_2_text:
+        name: section_2_text
+        description: ''
+        required: false
+        example: architecto
+        type: string
+        enumValues: []
+        exampleWasSpecified: false
+        nullable: true
+        custom: []
+      section_3_text:
+        name: section_3_text
+        description: ''
+        required: false
+        example: architecto
+        type: string
+        enumValues: []
+        exampleWasSpecified: false
+        nullable: true
+        custom: []
+      section_4_1_text:
+        name: section_4_1_text
+        description: ''
+        required: false
+        example: architecto
+        type: string
+        enumValues: []
+        exampleWasSpecified: false
+        nullable: true
+        custom: []
+      section_4_2_text:
+        name: section_4_2_text
+        description: ''
+        required: false
+        example: architecto
+        type: string
+        enumValues: []
+        exampleWasSpecified: false
+        nullable: true
+        custom: []
+      section_4_2_estudiantes_semestre:
+        name: section_4_2_estudiantes_semestre
+        description: ''
+        required: false
+        example: null
+        type: object
+        enumValues: []
+        exampleWasSpecified: false
+        nullable: true
+        custom: []
+      section_4_2_flujo_ingresos:
+        name: section_4_2_flujo_ingresos
+        description: ''
+        required: false
+        example: null
+        type: object
+        enumValues: []
+        exampleWasSpecified: false
+        nullable: true
+        custom: []
+      section_4_2_flujo_egresos:
+        name: section_4_2_flujo_egresos
+        description: ''
+        required: false
+        example: null
+        type: object
+        enumValues: []
+        exampleWasSpecified: false
+        nullable: true
+        custom: []
+      section_4_2_flujo_caja:
+        name: section_4_2_flujo_caja
+        description: ''
+        required: false
+        example: null
+        type: object
+        enumValues: []
+        exampleWasSpecified: false
+        nullable: true
+        custom: []
+      section_4_2_distribucion_ingresos:
+        name: section_4_2_distribucion_ingresos
+        description: ''
+        required: false
+        example: null
+        type: object
+        enumValues: []
+        exampleWasSpecified: false
+        nullable: true
+        custom: []
+      section_5_necesidades_aula:
+        name: section_5_necesidades_aula
+        description: ''
+        required: false
+        example: null
+        type: object
+        enumValues: []
+        exampleWasSpecified: false
+        nullable: true
+        custom: []
+      section_5_ratio_estudiantes:
+        name: section_5_ratio_estudiantes
+        description: ''
+        required: false
+        example: null
+        type: object
+        enumValues: []
+        exampleWasSpecified: false
+        nullable: true
+        custom: []
+      section_5_ambientes:
+        name: section_5_ambientes
+        description: ''
+        required: false
+        example: null
+        type: object
+        enumValues: []
+        exampleWasSpecified: false
+        nullable: true
+        custom: []
+      section_5_ambientes_destinados:
+        name: section_5_ambientes_destinados
+        description: ''
+        required: false
+        example: null
+        type: object
+        enumValues: []
+        exampleWasSpecified: false
+        nullable: true
+        custom: []
+      section_6_listado_docentes:
+        name: section_6_listado_docentes
+        description: ''
+        required: false
+        example: null
+        type: object
+        enumValues: []
+        exampleWasSpecified: false
+        nullable: true
+        custom: []
+      section_6_requerimientos:
+        name: section_6_requerimientos
+        description: ''
+        required: false
+        example: null
+        type: object
+        enumValues: []
+        exampleWasSpecified: false
+        nullable: true
+        custom: []
+    cleanBodyParameters:
+      section_1_text: architecto
+      section_2_text: architecto
+      section_3_text: architecto
+      section_4_1_text: architecto
+      section_4_2_text: architecto
+    fileParameters: []
+    responses: []
+    responseFields: []
+    auth:
+      - headers
+      - Authorization
+      - 'Bearer 6g43cv8PD1aE5beadkZfhV6'
+    controller: null
+    method: null
+    route: null
+    custom: []

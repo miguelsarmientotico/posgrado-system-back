@@ -1,0 +1,336 @@
+<?php
+
+namespace App\Http\Data;
+
+use Spatie\LaravelData\Data;
+use Spatie\LaravelData\Attributes\Validation\{
+    StringType,
+    IntegerType,
+    ArrayType,
+
+};
+
+// Sub-DTO Classes
+class EstudianteSemestre extends Data
+{
+    public function __construct(
+        #[StringType]
+        public readonly string $anio,
+
+        public readonly float $porcentaje,
+
+        #[StringType]
+        public readonly string $semestre,
+
+        #[IntegerType]
+        public readonly int $estudiantes
+    ) {}
+
+    public static function rules(): array
+    {
+        return [
+            'anio' => ['string', 'max:4'], // Año como string, ej. "2024"
+            'porcentaje' => [
+                'numeric',      // Debe ser un número (entero o flotante)
+                'between:0,100', // Un porcentaje entre 0 y 100
+                'regex:/^\d+(\.\d{1,2})?$/' // Opcional: Para permitir 1 o 2 decimales, o ninguno (ej. 50, 50.5, 50.25)
+            ],
+            'semestre' => ['string', 'in:1,2'], // Por ejemplo, '1' o '2' para los semestres
+            'estudiantes' => [
+                'required',     // El campo debe estar presente
+                'integer',      // Debe ser un número entero
+                'min:0',        // No puedes tener menos de 0 estudiantes
+            ],
+        ];
+    }
+}
+
+class Ingreso extends Data
+{
+    public function __construct(
+        #[StringType]
+        public readonly string $anio,
+
+        #[StringType]
+        public readonly string $semestre,
+
+        public readonly float $monto
+    ) {}
+}
+
+class FlujoIngreso extends Data
+{
+    public function __construct(
+        #[StringType]
+        public readonly string $concepto,
+
+        #[IntegerType]
+        public readonly int $cantidad,
+
+        #[IntegerType]
+        public readonly float $monto_personal,
+
+        /** @var Ingreso[] */
+        public readonly array $ingresos
+    ) {}
+}
+
+class Egreso extends Data
+{
+    public function __construct(
+        #[StringType]
+        public readonly string $anio,
+
+        #[StringType]
+        public readonly string $semestre,
+
+        #[IntegerType]
+        public readonly float $monto
+    ) {}
+}
+
+class FlujoEgreso extends Data
+{
+    public function __construct(
+        #[StringType]
+        public readonly string $concepto,
+
+        #[IntegerType]
+        public readonly int $cantidad,
+
+        #[IntegerType]
+        public readonly float $monto_personal,
+
+        /** @var Egreso[] */
+        public readonly array $egresos
+    ) {}
+}
+
+class Caja extends Data
+{
+    public function __construct(
+        #[StringType]
+        public readonly string $anio,
+
+        #[IntegerType]
+        public readonly int $semestre,
+
+        #[IntegerType]
+        public readonly float $ingreso,
+
+        #[IntegerType]
+        public readonly float $egreso,
+
+        #[IntegerType]
+        public readonly float $flujo_caja
+    ) {}
+}
+
+class DIngreso extends Data
+{
+    public function __construct(
+        #[StringType]
+        public readonly string $anio,
+
+        #[StringType]
+        public readonly string $semestre,
+
+        #[IntegerType]
+        public readonly float $monto
+    ) {}
+}
+
+class DistribucionIngreso extends Data
+{
+    public function __construct(
+        #[StringType]
+        public readonly string $concepto,
+
+        #[IntegerType]
+        public readonly float $porcentaje,
+
+        #[IntegerType]
+        public readonly int $cantidad,
+
+        /** @var DIngreso[] */
+        public readonly array $ingresos
+    ) {}
+}
+
+class Necesidad extends Data
+{
+    public function __construct(
+        #[StringType]
+        public readonly string $anio,
+
+        #[StringType]
+        public readonly string $semestre,
+
+        #[IntegerType]
+        public readonly int $cantidad
+    ) {}
+}
+
+class NecesidadAula extends Data
+{
+    public function __construct(
+        #[StringType]
+        public readonly string $concepto,
+
+        /** @var Necesidad[] */
+        public readonly array $necesidades
+    ) {}
+}
+
+class RatioSemestre extends Data
+{
+    public function __construct(
+        #[StringType]
+        public readonly string $anio,
+
+        #[StringType]
+        public readonly string $semestre,
+
+        #[IntegerType]
+        public readonly int $numero_estudiantes,
+
+        #[IntegerType]
+        public readonly int $numero_docentes,
+
+        #[IntegerType]
+        public readonly float $ratio
+    ) {}
+}
+
+class Ambiente extends Data
+{
+    public function __construct(
+        #[StringType]
+        public readonly string $codigo,
+
+        #[StringType]
+        public readonly string $programa,
+
+        #[StringType]
+        public readonly string $facultad,
+
+        #[StringType]
+        public readonly string $local
+    ) {}
+}
+
+class AmbienteDestinado extends Data
+{
+    public function __construct(
+        #[StringType]
+        public readonly string $ambiente,
+
+        #[StringType]
+        public readonly string $facultad,
+
+        #[StringType]
+        public readonly string $pabellon,
+
+        #[StringType]
+        public readonly string $codigo,
+
+        #[IntegerType]
+        public readonly int $aforo
+    ) {}
+}
+
+class PerfilDocente extends Data
+{
+    public function __construct(
+        #[StringType]
+        public readonly string $nombre,
+
+        #[StringType]
+        public readonly string $perfil,
+
+        #[StringType]
+        public readonly string $tipo
+    ) {}
+}
+
+class Requerimiento extends Data
+{
+    public function __construct(
+        #[StringType]
+        public readonly string $concepto,
+
+        #[IntegerType]
+        public readonly int $cantidad
+    ) {}
+}
+
+// Main DTO
+class OperatingPlanSecondTemplateData extends Data
+{
+    public function __construct(
+        #[StringType]
+        public readonly string $section_1_text,
+
+        #[StringType]
+        public readonly string $section_2_text,
+
+        #[StringType]
+        public readonly string $section_3_text,
+
+        #[StringType]
+        public readonly string $section_4_1_text,
+
+        #[StringType]
+        public readonly string $section_4_2_text,
+
+        /** @var EstudianteSemestre[] */
+        public readonly array $section_4_2_estudiantes_semestre,
+
+        /** @var FlujoIngreso[] */
+        public readonly array $section_4_2_flujo_ingresos,
+
+        /** @var FlujoEgreso[] */
+        public readonly array $section_4_2_flujo_egresos,
+
+        /** @var Caja[] */
+        public readonly array $section_4_2_flujo_caja,
+
+        /** @var DistribucionIngreso[] */
+        public readonly array $section_4_2_distribucion_ingresos,
+
+        /** @var NecesidadAula[] */
+        public readonly array $section_5_necesidades_aula,
+
+        /** @var RatioSemestre[] */
+        public readonly array $section_5_ratio_estudiantes,
+
+        /** @var Ambiente[] */
+        public readonly array $section_5_ambientes,
+
+        /** @var AmbienteDestinado[] */
+        public readonly array $section_5_ambientes_destinados,
+
+        /** @var PerfilDocente[] */
+        public readonly array $section_6_listado_docentes,
+
+        /** @var Requerimiento[] */
+        public readonly array $section_6_requerimientos
+    ) {}
+
+    public static function prepareForValidation(): array
+    {
+        return [
+            'section_4_2_estudiantes_semestre' => [EstudianteSemestre::class],
+            'section_4_2_flujo_ingresos' => [FlujoIngreso::class],
+            'section_4_2_flujo_egresos' => [FlujoEgreso::class],
+            'section_4_2_flujo_caja' => [Caja::class],
+            'section_4_2_distribucion_ingresos' => [DistribucionIngreso::class],
+            'section_5_necesidades_aula' => [NecesidadAula::class],
+            'section_5_ratio_estudiantes' => [RatioSemestre::class],
+            'section_5_ambientes' => [Ambiente::class],
+            'section_5_ambientes_destinados' => [AmbienteDestinado::class],
+            'section_6_listado_docentes' => [PerfilDocente::class],
+            'section_6_requerimientos' => [Requerimiento::class],
+        ];
+    }
+}

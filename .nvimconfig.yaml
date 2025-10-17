@@ -1,0 +1,6 @@
+active_lsp_servers:
+  - laravel
+active_dap_servers:
+active_linters:
+active_formatters:
+

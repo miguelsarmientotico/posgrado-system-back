@@ -1,0 +1,67 @@
+spatie/laravel-route-discovery
+darkaonline/l5-swagger
+spatie/laravel-permission:
+laravel/socialite
+
+spatie/laravel-schedule-monitor: estado de tareas programadas
+spatie/laravel-feed: mostrar notificacion en pantall
+spatie/phpunit-watcher: php watch en phpunit
+spatie/laravel-event-sourcing: cambio de estado de la aplicacion
+spatie/laravel-uptime-monitor: monitorea tiempo de actividad
+spatie/laravel-server-monitor: monitorea el servidor
+spatie/laravel-health:
+spatie/laravel-csp: implementea content Security Policy
+spatie/laravel-validation-rules: crear y usar reglas de validacion mas limpiamente
+spatie/valuestore: almacenamiento de datos en json que son editables
+spatie/laravel-tail: ver logs en terminal
+spatie/macroable: creacion de macros o anotaciones
+spatie/laravel-queueable-action: cola de acciones
+spatie/laravel-http-logger: manejo de log en peticiones y respuestas
+spatie/icalendar-generator: gestion de tipos de dato .ic que son para calendarios
+spatie/laravel-webhook-server: envio de datos de tipo webhook
+spatie/laravel-webhook-client:
+spatie/freek.de: Un ejemplo de desarrollo con laravel y spatie
+spatie/laravel-schemaless-attributes
+spatie/mailcoach: campannas de correo electronico
+spatie/laravel-ciphersweet: gestionar datos cifrados sin tener que descifrarlos
+spatie/backtrace: backtrace mejorado
+spatie/laravel-database-mail-templates: almacenamiento templates en base de datos
+spatie/laravel-ignition: pantalla de error mejorada
+
+spatie/calendar-links: genera enlaces para anadir eventos a diferentes calendarios
+spatie/fork: ejecuta multiple tares de php en paralelo
+spatie/laravel-model-states: estados estrictos
+spatie/laravel-model-status: almacenamiento de historico de estados
+spatie/laravel-db-snapshots: crear y gestionar instantaneas
+spatie/db-dumper: crea dump de la base de datos
+spatie/laravel-backup: restaurar base de datos
+spatie/laravel-web-tinker
+spatie/laravel-multitenancy: multi instance de peticiones
+spatie/laravel-searchable: busqueda
+spatie/laravel-settings: crear editar y usar configuraciones en laravel , pudiendo ser actualizados por la vista
+spatie/once: usa el cache para solo ejecutar una vez una funcion o metodo
+spatie/eloquent-sortable: uso en order
+spatie/laravel-sluggable: genera un slug
+spatie/laravel-data:
+spatie/data-transfer-object:
+spatie/checklist-going-live: test de produccion generico
+spatie/laravel-newsletter: gestio de suscriptores
+spatie/period: crear, manipular y comparar periodos de tiempo
+spatie/opening-hours: gestion y consulta de horarios de apertura de negocios o lugares de manera robusta y flexible
+spatie/laravel-tags: gestion de tags , para clasificacion o busqueda
+spatie/laravel-collection-macros: agrega funcionalidades propias y desarrolladas por la comunidad a collections
+spatie/dashboard.spatie.be: App Monitoreo hecho en laravel
+spatie/laravel-translatable: almacena campos en varios idiomas
+spatie/laravel-personal-data-export: exporta los datos de las personas
+spatie/dns: herramienta que obtiene datos del dns de un url o pagina web
+spatie/http-status-check: revisa si un url retorna un status
+spatie/ray: para debuggear en tiempo de ejecucion
+spatie/laravel-json-api-paginate: uso de estandar json-api en paginate
+spatie/laravel-flash
+spatie/laravel-short-schedule: ejecuta tareas programadas de manera mas acelerada
+laravel/passport
+spatie/laravel-one-time-passwords : 2fa
+spatie/laravel-passkeys: nueva forma de autenticacion
+spatie/laravel-comments: crear una plantilla de comentarios
+spatie/laravel-dynamic-servers: ansible mas simple
+spatie/laravel-open-telemetry: telemetria centralizada
